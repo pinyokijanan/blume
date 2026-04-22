@@ -1,0 +1,434 @@
+<!DOCTYPE html><html lang="en"><head>
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blume — Send a Flower</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&amp;family=Playfair+Display:ital,wght@0,400;1,400;1,600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue: #7aade0;
+  --blue-dark: #5a8dc0;
+  --pink: #f9b8c8;
+  --pink-dark: #e8829c;
+  --cream: #fdf5ec;
+  --green: #2d6a3f;
+  --white: #fff;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Manrope', sans-serif;
+  background: var(--cream);
+  overflow-x: hidden;
+}
+
+/* ── SVG BLOB FILTER ─────────────────────────────── */
+.blob-filter { position: absolute; width: 0; height: 0; }
+
+/* ── HERO ─────────────────────────────────────────── */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: #1B3022;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Flower cluster — bleeds from top */
+.flowers-top {
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 680px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  z-index: 3;
+  pointer-events: none;
+}
+.f-main {
+  position: relative;
+  width: 680px;
+  height: 560px;
+}
+.f-main img {
+  position: absolute;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.2));
+}
+.f1 { width: 220px; bottom: 0; left: 80px; transform: rotate(-12deg); }
+.f2 { width: 260px; bottom: 0; left: 200px; transform: rotate(3deg); }
+.f3 { width: 200px; bottom: 0; left: 380px; transform: rotate(10deg); }
+.f4 { width: 160px; bottom: 60px; left: 30px; transform: rotate(-20deg); opacity: 0.85; }
+.f5 { width: 150px; bottom: 80px; right: 20px; transform: rotate(18deg); opacity: 0.85; }
+
+/* ── HERO CONTENT ─────────────────────────────────── */
+.hero-body {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  padding: 0 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Big bubbly title */
+.hero-title-wrap {
+  filter: url(#blob);
+  margin-bottom: -8px;
+}
+.hero-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(72px, 13vw, 160px);
+  color: #fff;
+  line-height: 0.9;
+  letter-spacing: 2px;
+  display: block;
+}
+
+.hero-subtitle {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(18px, 2.5vw, 26px);
+  color: rgba(255,255,255,0.9);
+  margin-top: 20px;
+  letter-spacing: 0.2px;
+}
+
+.hero-cta {
+  margin-top: 28px;
+}
+.btn-make {
+  display: inline-block;
+  padding: 14px 36px;
+  border-radius: 100px;
+  background: var(--pink);
+  color: #1a1a2e;
+  font-family: 'Manrope', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 8px 32px rgba(249,184,200,0.4);
+}
+.btn-make:hover {
+  background: var(--pink-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(249,184,200,0.5);
+}
+
+/* Bottom scattered text */
+.hero-footer {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 20px 36px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: end;
+  z-index: 5;
+  pointer-events: none;
+}
+.hf-col { display: flex; flex-direction: column; gap: 2px; }
+.hf-col:nth-child(2) { align-items: center; }
+.hf-col:nth-child(3) { align-items: flex-end; }
+.hf-text {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 0.6px;
+  line-height: 1.5;
+}
+
+/* Pot image bottom-center */
+.hero-pot {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  pointer-events: none;
+}
+.hero-pot img {
+  width: 200px;
+  filter: drop-shadow(0 16px 40px rgba(0,0,0,0.25));
+}
+
+/* ── HOW IT WORKS ────────────────────────────────── */
+.section {
+  background: var(--cream);
+  padding: 96px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.section-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--blue-dark);
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 400;
+  font-style: italic;
+  color: #1a2e22;
+  text-align: center;
+  letter-spacing: -0.5px;
+  max-width: 560px;
+  line-height: 1.15;
+}
+.section-title strong { font-style: normal; font-weight: 600; }
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  max-width: 1000px;
+  width: 100%;
+  margin-top: 56px;
+}
+.step-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 28px 22px 24px;
+  display: flex; flex-direction: column; gap: 12px;
+  position: relative; overflow: hidden;
+  border: 1px solid #e8e0d2;
+}
+.step-n {
+  font-family: 'Fredoka One', cursive;
+  font-size: 56px;
+  color: #f9b8c820;
+  position: absolute;
+  top: 10px; right: 14px;
+  line-height: 1;
+}
+.step-ico { font-size: 28px; }
+.step-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px; font-weight: 600;
+  color: #1a2e22;
+}
+.step-desc { font-size: 13px; color: #6b7f72; line-height: 1.65; font-weight: 500; }
+
+/* ── BOTTOM CTA ──────────────────────────────────── */
+.bottom-cta {
+  background: #1B3022;
+  padding: 100px 48px;
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center; gap: 22px;
+  position: relative; overflow: hidden;
+}
+.bottom-cta-flowers {
+  position: absolute;
+  top: -40px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 0;
+  pointer-events: none; opacity: 0.18;
+}
+.bottom-cta-flowers img { width: 120px; }
+
+.bottom-title-wrap { filter: url(#blob2); }
+.bottom-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(48px, 8vw, 96px);
+  color: #fff;
+  line-height: 0.95;
+  letter-spacing: 1px;
+}
+.bottom-sub {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 18px;
+  color: rgba(255,255,255,0.8);
+  max-width: 380px;
+  line-height: 1.6;
+}
+.btn-bottom {
+  display: inline-block;
+  padding: 14px 36px;
+  border-radius: 100px;
+  background: var(--pink);
+  color: #1a2e22;
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px; font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+  margin-top: 4px;
+}
+.btn-bottom:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.2); }
+
+/* ── FOOTER ──────────────────────────────────────── */
+footer {
+  background: #1B3022;
+  padding: 24px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid #2a4a32;
+}
+.footer-note { color: #7aaa82 !important; }
+.footer-logo {
+  font-family: 'Fredoka One', cursive;
+  font-size: 22px;
+  color: #fff;
+  letter-spacing: 0.5px;
+}
+.footer-note { font-size: 12px; color: #999; }
+
+/* ── NAV ─────────────────────────────────────────── */
+nav {
+  position: absolute; top: 0; left: 0; right: 0;
+  z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 24px 40px;
+}
+.nav-logo {
+  font-family: 'Fredoka One', cursive;
+  font-size: 22px; color: #fff;
+  letter-spacing: 1px;
+}
+.nav-link {
+  font-size: 13px; font-weight: 600;
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  padding: 8px 20px;
+  border-radius: 100px;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  transition: all 0.2s;
+}
+.nav-link:hover { background: rgba(255,255,255,0.15); color: #fff; }
+
+@media (max-width: 768px) {
+  .steps-grid { grid-template-columns: 1fr 1fr; }
+  .flowers-top { width: 360px; }
+  .f-main { width: 360px; height: 320px; }
+  .f1 { width: 130px; left: 30px; }
+  .f2 { width: 160px; left: 110px; }
+  .f3 { width: 130px; left: 220px; }
+  .f4 { display: none; }
+  .f5 { display: none; }
+  .hero-pot img { width: 130px; }
+  .hero-footer { display: none; }
+  .section { padding: 60px 24px; }
+}
+@media (max-width: 480px) {
+  .steps-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body data-cc-id="cc-1" style="cursor: crosshair;">
+
+<!-- SVG blob filters -->
+<svg class="blob-filter" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="blob">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur"></feGaussianBlur>
+      <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0   0 1 0 0 0   0 0 1 0 0   0 0 0 22 -9" result="blob"></feColorMatrix>
+      <feComposite in="SourceGraphic" in2="blob" operator="atop"></feComposite>
+    </filter>
+    <filter id="blob2">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur"></feGaussianBlur>
+      <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0   0 1 0 0 0   0 0 1 0 0   0 0 0 20 -8" result="blob"></feColorMatrix>
+      <feComposite in="SourceGraphic" in2="blob" operator="atop"></feComposite>
+    </filter>
+  </defs>
+</svg>
+
+<!-- HERO -->
+<section class="hero">
+  <nav>
+    <a class="nav-logo" href="Landing Page.html" style="text-decoration:none">Blume</a>
+    <a class="nav-link" href="Blume.html">Make a card →</a>
+  </nav>
+
+  <!-- Hero text -->
+  <div class="hero-body">
+    <div class="hero-title-wrap">
+      <span class="hero-title">Blume</span>
+    </div>
+    <div class="hero-subtitle">Send a handcrafted flower to someone you love</div>
+    <div class="hero-cta">
+      <a class="btn-make" href="Blume.html">Make a flower card →</a>
+    </div>
+  </div>
+
+  <!-- Scattered bottom text -->
+  <div class="hero-footer">
+    <div class="hf-col">
+      <div class="hf-text">Free · No account needed</div>
+      <div class="hf-text">Ready in 2 minutes</div>
+    </div>
+    <div class="hf-col">
+      <div class="hf-text">Pick · Arrange · Send</div>
+    </div>
+    <div class="hf-col">
+      <div class="hf-text">Drag &amp; rotate each flower</div>
+      <div class="hf-text">Save as image · Share anywhere</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+  <div class="section-eyebrow">How it works</div>
+  <h2 class="section-title">Four steps to a <strong>perfect bloom</strong></h2>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-n">1</div>
+      <div class="step-ico">🪴</div>
+      <div class="step-name">Pick a pot</div>
+      <div class="step-desc">Terracotta, ceramic, relief, or concrete — choose the home for your bloom.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-n">2</div>
+      <div class="step-ico">🌸</div>
+      <div class="step-name">Arrange flowers</div>
+      <div class="step-desc">Add as many flowers as you like. Drag, rotate, and resize freely.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-n">3</div>
+      <div class="step-ico">💌</div>
+      <div class="step-name">Write a message</div>
+      <div class="step-desc">A name, a note, a few words from the heart. That's all it takes.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-n">4</div>
+      <div class="step-ico">💾</div>
+      <div class="step-name">Save &amp; share</div>
+      <div class="step-desc">Download as a beautiful image and share it however feels right.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<div class="bottom-cta">
+  <div class="bottom-title-wrap">
+    <div class="bottom-title">make<br>someone bloom</div>
+  </div>
+  <div class="bottom-sub">It takes two minutes to create something they'll never forget.</div>
+  <a class="btn-bottom" href="Blume.html">Start your card →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <a class="footer-logo" href="Landing Page.html" style="text-decoration:none">Blume</a>
+  <div class="footer-note">Made by Siwakorn First</div>
+</footer>
+
+
+
+</body></html>

@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:api.anthropic.com)",
+      "Bash(tar xf *)",
+      "Bash(cp \"C:/Users/Acer/.claude/projects/C--Users-Acer-Desktop-Projects-Blume/654222ce-9e4a-4242-8a3a-d0f37aee9442/tool-results/blume/project/Blume.html\" \"C:/Users/Acer/Desktop/Projects/Blume/Blume.html\")",
+      "Bash(cp \"C:/Users/Acer/.claude/projects/C--Users-Acer-Desktop-Projects-Blume/654222ce-9e4a-4242-8a3a-d0f37aee9442/tool-results/blume/project/Landing Page.html\" \"C:/Users/Acer/Desktop/Projects/Blume/Landing Page.html\")"
+    ]
+  }
+}
