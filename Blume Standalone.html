@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Blume — Send a Flower</title>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<meta name="ext-resource-dependency" content="uploads/Terracotta Pot.png" data-resource-id="potTerracotta" />
+<meta name="ext-resource-dependency" content="uploads/Ceramic Pot.png" data-resource-id="potCeramic" />
+<meta name="ext-resource-dependency" content="uploads/Relief Pot.png" data-resource-id="potRelief" />
+<meta name="ext-resource-dependency" content="uploads/Concrete Pôt.png" data-resource-id="potConcrete" />
+<meta name="ext-resource-dependency" content="uploads/Snapdragon.png" data-resource-id="flowerSnapdragon" />
+<meta name="ext-resource-dependency" content="uploads/Oriental Lily.png" data-resource-id="flowerOriental" />
+<meta name="ext-resource-dependency" content="uploads/Delphinium.png" data-resource-id="flowerDelphinium" />
+<meta name="ext-resource-dependency" content="uploads/Calla Lily.png" data-resource-id="flowerCalla" />
+<meta name="ext-resource-dependency" content="uploads/Tulip.png" data-resource-id="flowerTulip" />
+<template id="__bundler_thumbnail" data-bg-color="#1B3022">
+  <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="120" fill="#1B3022"/>
+    <circle cx="60" cy="44" r="18" fill="#4CAF50" opacity="0.9"/>
+    <circle cx="60" cy="44" r="10" fill="#DCE775"/>
+    <rect x="58" y="60" width="4" height="20" rx="2" fill="#4CAF50"/>
+    <ellipse cx="60" cy="88" rx="18" ry="8" fill="#388E3C" opacity="0.7"/>
+    <text x="60" y="112" text-anchor="middle" font-size="10" fill="#DCE775" font-family="serif" font-weight="bold">Blume</text>
+  </svg>
+</template>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --primary: #4CAF50; --primary-dark: #388E3C; --primary-light: #e8f5e9;
+  --secondary: #1B3022; --tertiary: #DCE775;
+  --neutral: #FDFCF8; --neutral-mid: #F0EDE4; --neutral-dark: #E0DBCC;
+  --text: #1B3022; --muted: #5a7a60;
+  --danger: #e53935;
+}
+html, body { height: 100%; font-family: 'Manrope', sans-serif; background: #fff; color: var(--text); }
+
+/* NAV */
+nav {
+  display: flex; align-items: center; gap: 10px; padding: 14px 28px;
+  background: var(--secondary); position: sticky; top: 0; z-index: 200;
+}
+.logo { font-family: 'Epilogue', sans-serif; font-size: 20px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+.logo span { color: var(--tertiary); }
+
+/* STEPS BAR */
+.steps-bar { display: flex; align-items: center; justify-content: center; gap: 0; padding: 22px 20px 0; }
+.step-col { display: flex; flex-direction: column; align-items: center; }
+.step-dot {
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 2px solid var(--neutral-dark); background: var(--neutral); color: var(--muted);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Epilogue', sans-serif; font-size: 12px; font-weight: 700;
+  transition: all 0.3s;
+}
+.step-dot.active { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 0 0 4px #4caf5022; }
+.step-dot.done { background: var(--secondary); border-color: var(--secondary); color: #fff; }
+.step-lbl { font-size: 10px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+.step-lbl.active { color: var(--primary); }
+.step-lbl.done { color: var(--secondary); }
+.step-line { width: 44px; height: 2px; background: var(--neutral-dark); margin: 0 4px; margin-bottom: 18px; transition: background 0.3s; }
+.step-line.done { background: var(--secondary); }
+
+/* PAGE CONTENT */
+.page { padding: 28px 20px 56px; display: flex; flex-direction: column; align-items: center; }
+.step-title { font-family: 'Epilogue', sans-serif; font-size: 26px; font-weight: 800; color: var(--secondary); text-align: center; letter-spacing: -0.4px; }
+.step-sub { font-size: 13px; color: var(--muted); text-align: center; margin-top: 4px; margin-bottom: 28px; font-weight: 500; }
+
+/* POT PICK GRID */
+.pot-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; max-width: 720px; width: 100%; }
+.pick-card {
+  background: #fff; border: 2.5px solid var(--neutral-dark); border-radius: 16px;
+  padding: 18px 12px 14px; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  cursor: pointer; transition: all 0.2s; position: relative; user-select: none;
+}
+.pick-card:hover { border-color: var(--primary); transform: translateY(-3px); box-shadow: 0 8px 24px #4caf5018; }
+.pick-card.sel { border-color: var(--primary); background: var(--primary-light); box-shadow: 0 0 0 3px #4caf5025; }
+.pick-card.sel::after {
+  content: '✓'; position: absolute; top: 8px; right: 10px;
+  width: 20px; height: 20px; background: var(--primary); color: #fff;
+  border-radius: 50%; font-size: 11px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+}
+.pick-img { height: 110px; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1)); transition: transform 0.2s; }
+.pick-card:hover .pick-img { transform: scale(1.06); }
+.pick-name { font-size: 11px; font-weight: 700; color: var(--text); text-align: center; }
+
+/* ARRANGE STEP — palette left, stage center, layers right */
+.arrange-wrap { position: relative; width: 100%; display: flex; justify-content: center; align-items: flex-start; min-height: 540px; }
+
+/* Flower palette — absolute left sidebar */
+.palette {
+  position: absolute; left: 20px; top: 0;
+  width: 200px; flex-shrink: 0;
+  background: #fff; border: 1.5px solid var(--neutral-dark);
+  border-radius: 18px; overflow: hidden;
+  z-index: 10;
+}
+
+/* Layers panel — absolute right sidebar */
+.layers-panel {
+  position: absolute; right: 20px; top: 0;
+  width: 200px; flex-shrink: 0;
+  background: #fff; border: 1.5px solid var(--neutral-dark);
+  border-radius: 18px; overflow: hidden;
+  z-index: 10;
+}
+.layers-header { background: var(--secondary); color: #fff; padding: 12px 16px; font-family: 'Epilogue', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.3px; }
+.layers-empty { padding: 20px 16px; font-size: 12px; color: var(--muted); text-align: center; font-weight: 500; line-height: 1.5; }
+.layers-list { padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; max-height: 420px; overflow-y: auto; }
+.layer-item {
+  display: flex; align-items: center; gap: 8px; padding: 7px 8px;
+  border-radius: 10px; border: 1.5px solid transparent;
+  background: var(--neutral); cursor: pointer; transition: all 0.15s;
+}
+.layer-item:hover { border-color: var(--primary); background: var(--primary-light); }
+.layer-item.layer-sel { border-color: var(--primary); background: var(--primary-light); box-shadow: 0 0 0 2px #4caf5020; }
+.layer-thumb { height: 32px; width: 26px; object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.1)); }
+.layer-name { font-size: 11px; font-weight: 700; color: var(--text); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.layer-btns { display: flex; flex-direction: row; gap: 4px; flex-shrink: 0; align-items: center; }
+.layer-btn {
+  width: 26px; height: 26px; border-radius: 6px; border: none;
+  background: var(--neutral-dark); color: var(--text); font-size: 13px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.15s; font-weight: 800; line-height: 1;
+}
+.layer-btn:hover { background: var(--primary); color: #fff; }
+.layer-btn.del { background: #fce4e4; color: var(--danger); }
+.layer-btn.del:hover { background: var(--danger); color: #fff; }
+.palette-header { background: var(--secondary); color: #fff; padding: 12px 16px; font-family: 'Epilogue', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.3px; }
+.palette-hint { padding: 10px 16px 6px; font-size: 11px; color: var(--muted); font-weight: 600; }
+.palette-list { padding: 6px 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.palette-item {
+  display: flex; align-items: center; gap: 12px; padding: 8px 10px;
+  border-radius: 10px; cursor: pointer; border: 1.5px solid transparent;
+  transition: all 0.18s; background: var(--neutral);
+}
+.palette-item:hover { border-color: var(--primary); background: var(--primary-light); transform: translateX(3px); }
+.palette-item:active { transform: scale(0.97); }
+.palette-thumb { height: 44px; width: 36px; object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1)); }
+.palette-name { font-size: 12px; font-weight: 700; color: var(--text); }
+.palette-add { font-size: 18px; margin-left: auto; color: var(--primary); font-weight: 800; opacity: 0.7; }
+.palette-count { font-size: 10px; color: var(--muted); margin-top: 1px; }
+
+/* Arrangement stage (right) */
+.stage-wrap { flex: 1; min-width: 280px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.stage-label { font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--muted); }
+.stage {
+  position: relative; width: 420px; height: 520px;
+  border-radius: 20px; overflow: hidden;
+  border: none; background: transparent;
+  cursor: default; flex-shrink: 0;
+}
+.stage-grass { display: none; }
+.stage-empty { display: none; }
+.stage-empty-icon { display: none; }
+.stage-empty-txt { display: none; }
+.stage-pot {
+  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 140px; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.2));
+  pointer-events: none; z-index: 1;
+}
+.stage-hint { font-size: 11px; color: var(--muted); font-weight: 500; text-align: center; max-width: 280px; }
+
+/* Individual draggable flower on stage */
+.flower-item {
+  position: absolute; cursor: grab; user-select: none; touch-action: none;
+  z-index: 2;
+}
+.flower-item.selected { z-index: 10; }
+.flower-item:active { cursor: grabbing; }
+.flower-item img { display: block; pointer-events: none; height: 120px; width: auto; }
+.flower-item.selected img { filter: drop-shadow(0 0 8px rgba(76,175,80,0.6)); }
+
+.fhandle {
+  position: absolute; width: 24px; height: 24px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 800; z-index: 20; cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25); touch-action: none;
+  transition: transform 0.15s;
+}
+.fhandle:hover { transform: scale(1.15); }
+.fhandle-rotate { top: -12px; right: -12px; background: var(--primary); color: #fff; cursor: crosshair; }
+.fhandle-delete { top: -12px; left: -12px; background: var(--danger); color: #fff; }
+.fhandle-resize { bottom: -12px; right: -12px; background: #5c6bc0; color: #fff; cursor: se-resize; font-size: 11px; }
+.fhandle-size-btns { position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; }
+.fhandle-smaller { background: #ff8f00; color: #fff; position: static; cursor: pointer; }
+.fhandle-bigger  { background: #2e7d32; color: #fff; position: static; cursor: pointer; }
+
+/* FORM */
+.form-card { background: #fff; border-radius: 20px; padding: 36px; max-width: 480px; width: 100%; border: 1.5px solid var(--neutral-dark); box-shadow: 0 4px 24px rgba(27,48,34,0.06); }
+.form-row { margin-bottom: 18px; }
+.form-split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-label { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--muted); margin-bottom: 7px; }
+.form-input, .form-textarea {
+  width: 100%; padding: 11px 14px; border: 2px solid var(--neutral-dark);
+  border-radius: 10px; font-family: 'Manrope', sans-serif;
+  font-size: 14px; color: var(--text); background: var(--neutral); outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-input:focus, .form-textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px #4caf5018; background: #fff; }
+.form-textarea { resize: none; min-height: 110px; line-height: 1.65; }
+
+/* BUTTONS */
+.btn-row { display: flex; gap: 12px; justify-content: center; margin-top: 28px; flex-wrap: wrap; }
+.btn { padding: 12px 26px; border-radius: 100px; font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; border: none; transition: all 0.18s; }
+.btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 14px #4caf5030; }
+.btn-primary:hover:not(:disabled) { background: var(--primary-dark); transform: translateY(-1px); }
+.btn-primary:disabled { background: #b5d6b5; cursor: not-allowed; box-shadow: none; }
+.btn-ghost { background: transparent; color: var(--muted); border: 2px solid var(--neutral-dark); }
+.btn-ghost:hover { border-color: var(--muted); color: var(--text); }
+.btn-outline-green { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+.btn-outline-green:hover { background: var(--primary-light); }
+
+/* PREVIEW STEP */
+.preview-outer { display: flex; gap: 32px; max-width: 820px; width: 100%; align-items: flex-start; flex-wrap: wrap; justify-content: center; }
+
+/* THE CARD */
+.card {
+  width: 420px; flex-shrink: 0;
+  border-radius: 24px; overflow: hidden;
+  box-shadow: 0 20px 56px rgba(27,48,34,0.18);
+  position: relative;
+}
+.card-bg-img {
+  position: absolute; inset: 0;
+  background-image: url('uploads/Grass_bg.png');
+  background-size: cover; background-position: center top;
+  opacity: 0.3; pointer-events: none;
+}
+.card-scene {
+  position: relative; z-index: 2;
+  height: 520px; overflow: hidden;
+  background: transparent;
+}
+.card-pot {
+  position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%);
+  width: 150px; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.18));
+  z-index: 1; pointer-events: none;
+}
+.card-flower-item {
+  position: absolute; z-index: 3; pointer-events: none;
+}
+.card-flower-item img { display: block; height: 120px; width: auto; }
+.card-msg {
+  position: relative; z-index: 2;
+  background: rgba(253,252,248,0.96);
+  margin: 0; padding: 18px 22px 20px;
+}
+.card-to-lbl { font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--primary-dark); margin-bottom: 3px; }
+.card-receiver { font-family: 'Epilogue', sans-serif; font-size: 18px; font-weight: 800; color: var(--secondary); margin-bottom: 8px; }
+.card-message { font-size: 12px; line-height: 1.65; color: #4a6b50; font-style: italic; border-top: 1px solid var(--neutral-dark); padding-top: 9px; }
+.card-from { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 9px; }
+.card-from-lbl { font-size: 10px; color: var(--muted); font-weight: 600; }
+.card-from-name { font-family: 'Epilogue', sans-serif; font-size: 12px; font-weight: 800; color: var(--secondary); }
+
+/* ASIDE */
+.aside { width: 260px; flex-shrink: 0; display: flex; flex-direction: column; gap: 14px; }
+.aside-card { background: #fff; border-radius: 16px; border: 1.5px solid var(--neutral-dark); overflow: hidden; }
+.aside-header { background: var(--secondary); color: #fff; padding: 12px 16px; font-family: 'Epilogue', sans-serif; font-size: 12px; font-weight: 700; }
+.aside-row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--neutral-mid); }
+.aside-row:last-child { border-bottom: none; }
+.aside-thumb { width: 40px; height: 40px; object-fit: contain; flex-shrink: 0; }
+.aside-lbl { font-size: 10px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--muted); }
+.aside-val { font-size: 13px; font-weight: 700; color: var(--text); margin-top: 1px; }
+.action-col { display: flex; flex-direction: column; gap: 10px; }
+.btn-action {
+  width: 100%; padding: 13px 16px; border-radius: 12px;
+  font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700;
+  cursor: pointer; border: none; transition: all 0.18s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-send { background: var(--primary); color: #fff; box-shadow: 0 4px 14px #4caf5030; }
+.btn-send:hover { background: var(--primary-dark); transform: translateY(-1px); }
+.btn-save { background: var(--secondary); color: #fff; }
+.btn-save:hover { background: #142518; transform: translateY(-1px); }
+.btn-edit { background: transparent; color: var(--muted); border: 2px solid var(--neutral-dark); }
+.btn-edit:hover { border-color: var(--muted); color: var(--text); }
+.btn-action:disabled { opacity: 0.6; cursor: not-allowed; transform: none !important; }
+
+/* SENT */
+.sent-wrap { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 48px 20px; text-align: center; }
+.sent-icon { width: 72px; height: 72px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 32px; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 28px #4caf5040; animation: pop 0.4s cubic-bezier(0.175,0.885,0.32,1.275); }
+@keyframes pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.sent-title { font-family: 'Epilogue', sans-serif; font-size: 26px; font-weight: 800; color: var(--secondary); }
+.sent-sub { font-size: 14px; color: var(--muted); max-width: 300px; line-height: 1.6; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+.fade-up { animation: fadeUp 0.3s ease forwards; }
+
+/* TWEAKS */
+.tweaks-panel { position: fixed; bottom: 20px; right: 20px; z-index: 999; background: #fff; border-radius: 16px; border: 1.5px solid var(--neutral-dark); box-shadow: 0 8px 32px rgba(0,0,0,0.12); padding: 16px 20px; width: 230px; display: none; }
+.tweaks-panel.open { display: block; }
+.tweaks-ttl { font-family: 'Epilogue', sans-serif; font-size: 13px; font-weight: 800; color: var(--secondary); margin-bottom: 14px; }
+.tweak-lbl { font-size: 10px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; display: block; }
+.tweak-sel { width: 100%; padding: 8px 10px; border: 1.5px solid var(--neutral-dark); border-radius: 8px; font-family: 'Manrope', sans-serif; font-size: 13px; color: var(--text); background: var(--neutral); outline: none; cursor: pointer; }
+
+@media (max-width: 700px) {
+  nav { padding: 10px 16px; }
+
+  .steps-bar { padding: 14px 8px 0; }
+  .step-line { width: 18px; }
+  .step-lbl { font-size: 8px; letter-spacing: 0; }
+  .step-dot { width: 26px; height: 26px; font-size: 11px; }
+
+  .page { padding: 18px 12px 48px; }
+  .step-title { font-size: 20px; }
+  .step-sub { font-size: 12px; margin-bottom: 16px; }
+
+  /* POT GRID */
+  .pot-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .pick-img { height: 80px; }
+  .pick-card { padding: 14px 10px 10px; }
+
+  /* ARRANGE — flatten the absolute layout into a vertical stack */
+  .arrange-wrap {
+    position: static;
+    display: block;
+    min-height: unset;
+    width: 100%;
+  }
+
+  /* Palette on top — horizontal scrolling chip strip */
+  .palette {
+    position: static;
+    width: 100%;
+    left: auto; right: auto; top: auto;
+    border-radius: 14px;
+    margin-bottom: 12px;
+  }
+  .palette-hint { padding: 8px 14px 2px; }
+  .palette-list {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 6px;
+    padding: 6px 10px 12px;
+    scrollbar-width: none;
+  }
+  .palette-list::-webkit-scrollbar { display: none; }
+  .palette-item {
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 8px 10px 6px;
+    min-width: 64px;
+    flex-shrink: 0;
+    text-align: center;
+    transform: none !important;
+  }
+  .palette-thumb { height: 42px; width: auto; }
+  .palette-name { font-size: 10px; }
+  .palette-count { font-size: 9px; }
+  .palette-add { display: none; }
+
+  /* Stage — full width in normal flow */
+  .stage-wrap { width: 100%; align-items: center; margin-bottom: 12px; }
+  .stage { width: 100%; height: 340px; flex-shrink: 0; }
+
+  /* Layers — full width below stage, 2-col grid */
+  .layers-panel {
+    position: static;
+    width: 100%;
+    left: auto; right: auto; top: auto;
+    border-radius: 14px;
+  }
+  .layers-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 8px 10px;
+    max-height: unset;
+    overflow-y: visible;
+  }
+  .layer-item { min-width: 0; }
+
+  /* FORM */
+  .form-card { padding: 20px 14px; }
+  .form-split { grid-template-columns: 1fr; }
+
+  /* PREVIEW */
+  .preview-outer { flex-direction: column; align-items: center; gap: 16px; }
+  .card { width: 100%; border-radius: 18px; }
+  .card-scene { height: 360px; }
+  .aside { width: 100%; max-width: 100%; }
+  .action-col { flex-direction: row; }
+  .btn-action { flex: 1; font-size: 12px; padding: 12px 8px; }
+
+  /* BUTTONS */
+  .btn-row { gap: 8px; }
+  .btn { padding: 12px 18px; font-size: 13px; }
+
+  /* Larger touch handles */
+  .fhandle { width: 30px; height: 30px; font-size: 15px; }
+  .fhandle-rotate { top: -15px; right: -15px; }
+  .fhandle-delete { top: -15px; left: -15px; }
+  .fhandle-resize { bottom: -15px; right: -15px; }
+
+  .sent-wrap { padding: 40px 16px; }
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+
+
+
+
+const { useState, useEffect, useRef, useCallback } = React;
+
+const POTS = [
+{ id: 'terracotta', name: 'Terracotta', src: window.__resources.potTerracotta },
+{ id: 'ceramic', name: 'Ceramic', src: window.__resources.potCeramic },
+{ id: 'relief', name: 'Relief', src: window.__resources.potRelief },
+{ id: 'concrete', name: 'Concrete', src: window.__resources.potConcrete }];
+
+const FLOWERS = [
+{ id: 'snapdragon', name: 'Snapdragon', src: window.__resources.flowerSnapdragon },
+{ id: 'oriental', name: 'Oriental Lily', src: window.__resources.flowerOriental },
+{ id: 'delphinium', name: 'Delphinium', src: window.__resources.flowerDelphinium },
+{ id: 'calla', name: 'Calla Lily', src: window.__resources.flowerCalla },
+{ id: 'tulip', name: 'Tulip', src: window.__resources.flowerTulip }];
+
+const BG_STYLES = [
+{ id: 'meadow', label: 'Meadow', colors: ['#c8e6c9', '#a5d6a7', '#81c784'] },
+{ id: 'sunset', label: 'Sunset', colors: ['#ffe0b2', '#ffcc80', '#ffb74d'] },
+{ id: 'sky', label: 'Sky', colors: ['#b3e5fc', '#81d4fa', '#4fc3f7'] },
+{ id: 'lavender', label: 'Lavender', colors: ['#e1bee7', '#ce93d8', '#ba68c8'] }];
+
+const STEP_LABELS = ['Pot', 'Arrange', 'Message', 'Preview'];
+
+let _uid = 0;
+const uid = () => `f${++_uid}_${Date.now()}`;
+
+// ─── FlowerItem: draggable + rotatable ───────────────────────────────────────
+function FlowerItem({ item, isSelected, onSelect, onChange, onDelete, stageRef }) {
+  const ref = useRef(null);
+  const fd = FLOWERS.find((f) => f.id === item.flowerId);
+
+  const gc = (e) => e.touches ? [e.touches[0].clientX, e.touches[0].clientY] : [e.clientX, e.clientY];
+
+  const onDragDown = useCallback((e) => {
+    if (e.target.dataset.h) return;
+    e.preventDefault();e.stopPropagation();
+    onSelect(item.uid);
+    const [mx, my] = gc(e);
+    const sr = stageRef.current.getBoundingClientRect();
+    const ox = mx - sr.left - item.x;
+    const oy = my - sr.top - item.y;
+    const move = (e) => {
+      const [cx, cy] = gc(e);
+      const r = stageRef.current.getBoundingClientRect();
+      onChange(item.uid, { x: cx - r.left - ox, y: cy - r.top - oy });
+    };
+    const up = () => {window.removeEventListener('mousemove', move);window.removeEventListener('mouseup', up);window.removeEventListener('touchmove', move);window.removeEventListener('touchend', up);};
+    window.addEventListener('mousemove', move);window.addEventListener('mouseup', up);
+    window.addEventListener('touchmove', move, { passive: false });window.addEventListener('touchend', up);
+  }, [item, onSelect, onChange, stageRef]);
+
+  const onRotateDown = useCallback((e) => {
+    e.preventDefault();e.stopPropagation();
+    const rect = ref.current.getBoundingClientRect();
+    const fcx = rect.left + rect.width / 2;
+    const fcy = rect.top + rect.height / 2;
+    const [ix, iy] = gc(e);
+    const base = Math.atan2(iy - fcy, ix - fcx) * 180 / Math.PI - item.rotation;
+    const move = (e) => {
+      const [mx, my] = gc(e);
+      onChange(item.uid, { rotation: Math.atan2(my - fcy, mx - fcx) * 180 / Math.PI - base });
+    };
+    const up = () => {window.removeEventListener('mousemove', move);window.removeEventListener('mouseup', up);window.removeEventListener('touchmove', move);window.removeEventListener('touchend', up);};
+    window.addEventListener('mousemove', move);window.addEventListener('mouseup', up);
+    window.addEventListener('touchmove', move, { passive: false });window.addEventListener('touchend', up);
+  }, [item, onChange]);
+
+  const onResizeDown = useCallback((e) => {
+    e.preventDefault();e.stopPropagation();
+    const [ix] = gc(e);
+    const startScale = item.scale || 1;
+    const move = (e) => {
+      const [cx] = gc(e);
+      const delta = (cx - ix) / 80;
+      const next = Math.max(0.3, Math.min(3, startScale + delta));
+      onChange(item.uid, { scale: next });
+    };
+    const up = () => {window.removeEventListener('mousemove', move);window.removeEventListener('mouseup', up);window.removeEventListener('touchmove', move);window.removeEventListener('touchend', up);};
+    window.addEventListener('mousemove', move);window.addEventListener('mouseup', up);
+    window.addEventListener('touchmove', move, { passive: false });window.addEventListener('touchend', up);
+  }, [item, onChange]);
+
+  return (
+    <div
+      ref={ref}
+      className={`flower-item${isSelected ? ' selected' : ''}`}
+      style={{ left: item.x, top: item.y, transform: `rotate(${item.rotation}deg)` }}
+      onMouseDown={onDragDown} onTouchStart={onDragDown}>
+      
+      <img src={fd.src} alt={fd.name} style={{ height: `${120 * (item.scale || 1)}px` }} />
+      {isSelected && <>
+        <div className="fhandle fhandle-rotate" data-h="r" onMouseDown={onRotateDown} onTouchStart={onRotateDown}>↻</div>
+        <div className="fhandle fhandle-delete" data-h="d" onMouseDown={(e) => {e.stopPropagation();onDelete(item.uid);}} onTouchStart={(e) => {e.stopPropagation();onDelete(item.uid);}}>×</div>
+        <div className="fhandle fhandle-resize" data-h="s" onMouseDown={onResizeDown} onTouchStart={onResizeDown} title="Drag to resize">⤡</div>
+
+      </>}
+    </div>);
+
+}
+
+// ─── ArrangementStage ─────────────────────────────────────────────────────────
+function ArrangementStage({ pot, placedFlowers, selectedId, onSelect, onChange, onDelete, bgStyle }) {
+  const stageRef = useRef(null);
+  const potData = POTS.find((p) => p.id === pot);
+
+  return (
+    <div
+      ref={stageRef}
+      className="stage"
+      style={{ background: 'transparent', opacity: "1", fontFamily: "Manrope" }}
+      onMouseDown={(e) => {if (e.target === stageRef.current || e.target.classList.contains('stage-grass') || e.target.classList.contains('stage-pot')) onSelect(null);}}>
+      
+      <div className="stage-grass" />
+      {placedFlowers.length === 0 &&
+      <div className="stage-empty">
+          <div className="stage-empty-icon">🌿</div>
+          <div className="stage-empty-txt">Click flowers to add</div>
+        </div>
+      }
+      {placedFlowers.map((item) =>
+      <FlowerItem
+        key={item.uid} item={item}
+        isSelected={selectedId === item.uid}
+        onSelect={onSelect} onChange={onChange} onDelete={onDelete}
+        stageRef={stageRef} />
+
+      )}
+      {potData && <img className="stage-pot" src={potData.src} alt={potData.name} style={{ position: 'absolute', bottom: '60px', left: '50%', transform: 'translateX(-50%)', width: '150px', filter: 'drop-shadow(0 8px 16px rgba(0,0,0,0.2))', pointerEvents: 'none', zIndex: 1 }} />}
+    </div>);
+
+}
+
+// ─── FlowerCard (clean, export-ready) ────────────────────────────────────────
+function FlowerCard({ pot, placedFlowers, form, bgStyle, cardRef }) {
+  const potData = POTS.find((p) => p.id === pot);
+  const bg = BG_STYLES.find((b) => b.id === bgStyle) || BG_STYLES[0];
+  return (
+    <div className="card" ref={cardRef}>
+      <div className="card-bg-img" />
+      <div className="card-scene">
+        {placedFlowers.map((item) => {
+          const fd = FLOWERS.find((f) => f.id === item.flowerId);
+          return (
+            <div key={item.uid} className="card-flower-item" style={{ left: item.x, top: item.y, transform: `rotate(${item.rotation}deg)` }}>
+              <img src={fd.src} alt={fd.name} style={{ height: `${120 * (item.scale || 1)}px`, width: 'auto' }} />
+            </div>);
+
+        })}
+        {potData && <img className="card-pot" src={potData.src} alt={potData.name} />}
+      </div>
+      <div className="card-msg">
+        <div className="card-to-lbl">To</div>
+        <div className="card-receiver">{form.receiver || 'Someone special'}</div>
+        <div className="card-message">"{form.message || 'Thinking of you.'}"</div>
+        <div className="card-from">
+          <span className="card-from-lbl">with love,</span>
+          <span className="card-from-name">{form.sender || 'You'}</span>
+        </div>
+      </div>
+    </div>);
+
+}
+
+// ─── StepsBar ────────────────────────────────────────────────────────────────
+function StepsBar({ step }) {
+  return (
+    <div className="steps-bar">
+      {STEP_LABELS.map((lbl, i) => {
+        const s = i + 1;
+        const done = step > s,active = step === s;
+        return (
+          <div key={s} className="step-item" style={{ display: 'flex', alignItems: 'center' }}>
+            <div className="step-col">
+              <div className={`step-dot${done ? ' done' : ''}${active ? ' active' : ''}`}>{done ? '✓' : s}</div>
+              <div className={`step-lbl${done ? ' done' : ''}${active ? ' active' : ''}`}>{lbl}</div>
+            </div>
+            {i < STEP_LABELS.length - 1 && <div className={`step-line${done ? ' done' : ''}`} />}
+          </div>);
+
+      })}
+    </div>);
+
+}
+
+// ─── STEP 1: Pick Pot ────────────────────────────────────────────────────────
+function StepPot({ pot, setPot, onNext }) {
+  return (
+    <div className="page fade-up">
+      <div className="step-title">Pick your pot</div>
+      <div className="step-sub">This is where your flower will live</div>
+      <div className="pot-grid">
+        {POTS.map((p) =>
+        <div key={p.id} className={`pick-card${pot === p.id ? ' sel' : ''}`} onClick={() => setPot(p.id)}>
+            <img className="pick-img" src={p.src} alt={p.name} />
+            <div className="pick-name">{p.name}</div>
+          </div>
+        )}
+      </div>
+      <div className="btn-row">
+        <button className="btn btn-primary" disabled={!pot} onClick={onNext}>Choose flowers →</button>
+      </div>
+    </div>);
+
+}
+
+// ─── STEP 2: Arrange Flowers ─────────────────────────────────────────────────
+function StepArrange({ pot, placedFlowers, setPlacedFlowers, bgStyle, onBack, onNext }) {
+  const [selectedId, setSelectedId] = useState(null);
+  const flowerCounts = FLOWERS.map((f) => ({ id: f.id, count: placedFlowers.filter((p) => p.flowerId === f.id).length }));
+
+  const addFlower = (flowerId) => {
+    // Default position: spread across upper portion of stage
+    const x = 30 + Math.random() * 160;
+    const y = 20 + Math.random() * 120;
+    const rotation = (Math.random() - 0.5) * 20;
+    const newItem = { uid: uid(), flowerId, x, y, rotation, scale: 1 };
+    setPlacedFlowers((prev) => [...prev, newItem]);
+    setSelectedId(newItem.uid);
+  };
+
+  const onChange = (id, patch) => {
+    setPlacedFlowers((prev) => prev.map((f) => f.uid === id ? { ...f, ...patch } : f));
+  };
+
+  const onDelete = (id) => {
+    setPlacedFlowers((prev) => prev.filter((f) => f.uid !== id));
+    setSelectedId(null);
+  };
+
+  return (
+    <div className="page fade-up">
+      <div className="step-title">Add your flowers</div>
+      <div className="step-sub">Pick as many as you like — drag and rotate to arrange</div>
+      <div className="arrange-wrap">
+        {/* Palette */}
+        <div className="palette">
+          <div className="palette-header">🌸 Flower Palette</div>
+          <div className="palette-hint">Click a flower to add it</div>
+          <div className="palette-list">
+            {FLOWERS.map((f) => {
+              const cnt = flowerCounts.find((c) => c.id === f.id)?.count || 0;
+              return (
+                <div key={f.id} className="palette-item" onClick={() => addFlower(f.id)}>
+                  <img className="palette-thumb" src={f.src} alt={f.name} />
+                  <div>
+                    <div className="palette-name">{f.name}</div>
+                    {cnt > 0 && <div className="palette-count">{cnt} added</div>}
+                  </div>
+                  <div className="palette-add">+</div>
+                </div>);
+
+            })}
+          </div>
+        </div>
+        {/* Stage */}
+        <div className="stage-wrap" style={{ color: "rgba(255, 255, 255, 0)", opacity: "1" }}>
+          <div className="stage-label">Your arrangement</div>
+          <ArrangementStage
+            pot={pot} placedFlowers={placedFlowers}
+            selectedId={selectedId} onSelect={setSelectedId}
+            onChange={onChange} onDelete={onDelete}
+            bgStyle={bgStyle} />
+          
+          <div className="stage-hint">
+            {placedFlowers.length === 0 ?
+            'Add flowers from the palette on the left' :
+            'Drag to move · use ↻ handle to rotate · × to remove'}
+          </div>
+        </div>
+        {/* Layers panel */}
+        <div className="layers-panel">
+          <div className="layers-header">⧉ Layers</div>
+          {placedFlowers.length === 0 ?
+          <div className="layers-empty">No flowers yet.<br />Add from the palette.</div> :
+          <div className="layers-list">
+                {[...placedFlowers].reverse().map((item) => {
+              const fd = FLOWERS.find((f) => f.id === item.flowerId);
+              const idx = placedFlowers.findIndex((f) => f.uid === item.uid);
+              return (
+                <div key={item.uid} className={`layer-item${selectedId === item.uid ? ' layer-sel' : ''}`} onClick={() => setSelectedId(item.uid)}>
+                      <img className="layer-thumb" src={fd.src} alt={fd.name} />
+                      <div className="layer-name">{fd.name}</div>
+                      <div className="layer-btns">
+                        <button className="layer-btn" title="Bring up" onClick={(e) => {e.stopPropagation();if (idx < placedFlowers.length - 1) {const a = [...placedFlowers];[a[idx], a[idx + 1]] = [a[idx + 1], a[idx]];setPlacedFlowers(a);}}}>↑</button>
+                        <button className="layer-btn" title="Send down" onClick={(e) => {e.stopPropagation();if (idx > 0) {const a = [...placedFlowers];[a[idx], a[idx - 1]] = [a[idx - 1], a[idx]];setPlacedFlowers(a);}}}>↓</button>
+                        <button className="layer-btn del" title="Delete" onClick={(e) => {e.stopPropagation();onDelete(item.uid);}}>×</button>
+                      </div>
+                    </div>);
+
+            })}
+              </div>
+          }
+        </div>
+      </div>
+      <div className="btn-row">
+        <button className="btn btn-ghost" onClick={onBack}>← Back</button>
+        <button className="btn btn-primary" disabled={placedFlowers.length === 0} onClick={onNext}>Write message →</button>
+      </div>
+    </div>);
+
+}
+
+// ─── STEP 3: Message ─────────────────────────────────────────────────────────
+function StepMessage({ form, onChange, onBack, onNext }) {
+  const valid = form.sender.trim() && form.receiver.trim() && form.message.trim();
+  return (
+    <div className="page fade-up">
+      <div className="step-title">Write your message</div>
+      <div className="step-sub">Who is this bloom for?</div>
+      <div className="form-card">
+        <div className="form-split form-row">
+          <div>
+            <label className="form-label">From</label>
+            <input className="form-input" placeholder="Your name" value={form.sender} onChange={(e) => onChange('sender', e.target.value)} />
+          </div>
+          <div>
+            <label className="form-label">To</label>
+            <input className="form-input" placeholder="Their name" value={form.receiver} onChange={(e) => onChange('receiver', e.target.value)} />
+          </div>
+        </div>
+        <div className="form-row">
+          <label className="form-label">Your message</label>
+          <textarea className="form-textarea" placeholder="Write something heartfelt…" value={form.message} onChange={(e) => onChange('message', e.target.value)} />
+        </div>
+      </div>
+      <div className="btn-row">
+        <button className="btn btn-ghost" onClick={onBack}>← Back</button>
+        <button className="btn btn-primary" disabled={!valid} onClick={onNext}>Preview card →</button>
+      </div>
+    </div>);
+
+}
+
+// ─── STEP 4: Preview + Share/Save ────────────────────────────────────────────
+function StepPreview({ pot, placedFlowers, form, bgStyle, onBack, onSend }) {
+  const cardRef = useRef(null);
+  const [capturing, setCapturing] = useState(false);
+  const potData = POTS.find((p) => p.id === pot);
+
+  const captureCanvas = async () => {
+    setCapturing(true);
+    const canvas = await html2canvas(cardRef.current, { useCORS: true, scale: 2, logging: false, backgroundColor: null });
+    setCapturing(false);
+    return canvas;
+  };
+
+  const handleSave = async () => {
+    const canvas = await captureCanvas();
+    const a = document.createElement('a');
+    a.download = `blume-card-for-${form.receiver.replace(/\s+/g, '-')}.png`;
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  };
+
+  const handleShare = async () => {
+    const canvas = await captureCanvas();
+    canvas.toBlob(async (blob) => {
+      const file = new File([blob], 'blume-card.png', { type: 'image/png' });
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: `A flower for ${form.receiver}`, text: `${form.sender} sent you a flower 🌸` });
+          onSend();
+        } catch (e) {if (e.name !== 'AbortError') fallbackDownload(blob);}
+      } else {
+        fallbackDownload(blob);
+        onSend();
+      }
+    }, 'image/png');
+  };
+
+  const fallbackDownload = (blob) => {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');a.href = url;a.download = 'blume-card.png';a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  };
+
+  return (
+    <div className="page fade-up">
+      <div className="step-title">Your flower card</div>
+      <div className="step-sub">Ready to share something beautiful?</div>
+      <div className="preview-outer">
+        <FlowerCard pot={pot} placedFlowers={placedFlowers} form={form} bgStyle={bgStyle} cardRef={cardRef} />
+        <div className="aside">
+          <div className="aside-card">
+            <div className="aside-header">✦ Summary</div>
+            {potData &&
+            <div className="aside-row">
+                <img className="aside-thumb" src={potData.src} alt={potData.name} />
+                <div><div className="aside-lbl">Pot</div><div className="aside-val">{potData.name}</div></div>
+              </div>
+            }
+            <div className="aside-row">
+              <div style={{ width: 40, height: 40, borderRadius: 8, background: '#f0f0e8', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, flexShrink: 0 }}>🌸</div>
+              <div><div className="aside-lbl">Flowers</div><div className="aside-val">{placedFlowers.length} placed</div></div>
+            </div>
+            <div className="aside-row">
+              <div style={{ width: 40, height: 40, borderRadius: 8, background: '#f0f0e8', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, flexShrink: 0 }}>💌</div>
+              <div>
+                <div className="aside-lbl">Recipients</div>
+                <div className="aside-val">{form.receiver}</div>
+                <div style={{ fontSize: 11, color: 'var(--muted)', marginTop: 1 }}>from {form.sender}</div>
+              </div>
+            </div>
+          </div>
+          <div className="action-col">
+            <button className="btn-action btn-save" onClick={handleSave} disabled={capturing}>
+              {capturing ? '⏳ Preparing…' : '💾 Save to device'}
+            </button>
+            <button className="btn-action btn-edit" onClick={onBack}>← Edit card</button>
+          </div>
+        </div>
+      </div>
+    </div>);
+
+}
+
+// ─── Sent screen ─────────────────────────────────────────────────────────────
+function StepSent({ form, onRestart }) {
+  return (
+    <div className="page fade-up">
+      <div className="sent-wrap">
+        <div className="sent-icon">🌸</div>
+        <div className="sent-title">Your bloom is on its way!</div>
+        <div className="sent-sub">A beautiful card is on its way to <strong>{form.receiver}</strong>. Hope it brightens their day.</div>
+        <div className="btn-row"><button className="btn btn-primary" onClick={onRestart}>Send another flower</button></div>
+      </div>
+    </div>);
+
+}
+
+// ─── APP ─────────────────────────────────────────────────────────────────────
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "bgStyle": "meadow",
+  "cardScale": "1"
+}/*EDITMODE-END*/;
+
+function App() {
+  const ls = (k, fb) => {try {const v = localStorage.getItem(k);return v ? JSON.parse(v) : fb;} catch {return fb;}};
+  const [step, setStep] = useState(() => ls('blume_step', 1));
+  const [pot, setPot] = useState(() => ls('blume_pot', null));
+  const [placedFlowers, setPlacedFlowers] = useState(() => ls('blume_flowers', []));
+  const [form, setForm] = useState(() => ls('blume_form', { sender: '', receiver: '', message: '' }));
+  const [sent, setSent] = useState(false);
+  const [tweaks, setTweaks] = useState(() => ({ ...TWEAK_DEFAULTS, ...ls('blume_tweaks', {}) }));
+  const [tweaksOpen, setTweaksOpen] = useState(false);
+
+  useEffect(() => {localStorage.setItem('blume_step', JSON.stringify(step));}, [step]);
+  useEffect(() => {localStorage.setItem('blume_pot', JSON.stringify(pot));}, [pot]);
+  useEffect(() => {localStorage.setItem('blume_flowers', JSON.stringify(placedFlowers));}, [placedFlowers]);
+  useEffect(() => {localStorage.setItem('blume_form', JSON.stringify(form));}, [form]);
+  useEffect(() => {localStorage.setItem('blume_tweaks', JSON.stringify(tweaks));}, [tweaks]);
+
+  useEffect(() => {
+    const h = (e) => {
+      if (e.data?.type === '__activate_edit_mode') setTweaksOpen(true);
+      if (e.data?.type === '__deactivate_edit_mode') setTweaksOpen(false);
+    };
+    window.addEventListener('message', h);
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+    return () => window.removeEventListener('message', h);
+  }, []);
+
+  const setTweak = (k, v) => {
+    const next = { ...tweaks, [k]: v };
+    setTweaks(next);
+    window.parent.postMessage({ type: '__edit_mode_set_keys', edits: next }, '*');
+  };
+
+  const setFormField = (k, v) => setForm((f) => ({ ...f, [k]: v }));
+
+  const restart = () => {
+    setStep(1);setPot(null);setPlacedFlowers([]);setForm({ sender: '', receiver: '', message: '' });setSent(false);
+  };
+
+  return (
+    <>
+      <nav><a className="logo" href="Landing Page.html" style={{ textDecoration: 'none', color: "rgb(255, 255, 255)" }}>Blume</a></nav>
+      {!sent && <StepsBar step={step} />}
+      {!sent && step === 1 && <StepPot pot={pot} setPot={setPot} onNext={() => setStep(2)} />}
+      {!sent && step === 2 && <StepArrange pot={pot} placedFlowers={placedFlowers} setPlacedFlowers={setPlacedFlowers} bgStyle={tweaks.bgStyle} onBack={() => setStep(1)} onNext={() => setStep(3)} />}
+      {!sent && step === 3 && <StepMessage form={form} onChange={setFormField} onBack={() => setStep(2)} onNext={() => setStep(4)} />}
+      {!sent && step === 4 && <StepPreview pot={pot} placedFlowers={placedFlowers} form={form} bgStyle={tweaks.bgStyle} onBack={() => setStep(3)} onSend={() => setSent(true)} />}
+      {sent && <StepSent form={form} onRestart={restart} />}
+
+      <div className={`tweaks-panel${tweaksOpen ? ' open' : ''}`}>
+        <div className="tweaks-ttl">Tweaks</div>
+        <div style={{ marginBottom: 12 }}>
+          <label className="tweak-lbl">Card background</label>
+          <select className="tweak-sel" value={tweaks.bgStyle} onChange={(e) => setTweak('bgStyle', e.target.value)}>
+            {BG_STYLES.map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}
+          </select>
+        </div>
+      </div>
+    </>);
+
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

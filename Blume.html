@@ -38,7 +38,7 @@ nav {
   font-family: 'Epilogue', sans-serif; font-size: 12px; font-weight: 700;
   transition: all 0.3s;
 }
-.step-dot.active { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 0 0 4px #4caf5022; }
+.step-dot.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 .step-dot.done { background: var(--secondary); border-color: var(--secondary); color: #fff; }
 .step-lbl { font-size: 10px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
 .step-lbl.active { color: var(--primary); }
@@ -58,8 +58,8 @@ nav {
   padding: 18px 12px 14px; display: flex; flex-direction: column; align-items: center; gap: 10px;
   cursor: pointer; transition: all 0.2s; position: relative; user-select: none;
 }
-.pick-card:hover { border-color: var(--primary); transform: translateY(-3px); box-shadow: 0 8px 24px #4caf5018; }
-.pick-card.sel { border-color: var(--primary); background: var(--primary-light); box-shadow: 0 0 0 3px #4caf5025; }
+.pick-card:hover { border-color: var(--primary); transform: translateY(-3px); }
+.pick-card.sel { border-color: var(--primary); background: var(--primary-light); }
 .pick-card.sel::after {
   content: '✓'; position: absolute; top: 8px; right: 10px;
   width: 20px; height: 20px; background: var(--primary); color: #fff;
@@ -99,7 +99,7 @@ nav {
   background: var(--neutral); cursor: pointer; transition: all 0.15s;
 }
 .layer-item:hover { border-color: var(--primary); background: var(--primary-light); }
-.layer-item.layer-sel { border-color: var(--primary); background: var(--primary-light); box-shadow: 0 0 0 2px #4caf5020; }
+.layer-item.layer-sel { border-color: var(--primary); background: var(--primary-light); }
 .layer-thumb { height: 32px; width: 26px; object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.1)); }
 .layer-name { font-size: 11px; font-weight: 700; color: var(--text); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .layer-btns { display: flex; flex-direction: row; gap: 4px; flex-shrink: 0; align-items: center; }
@@ -183,13 +183,13 @@ nav {
   font-size: 14px; color: var(--text); background: var(--neutral); outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
-.form-input:focus, .form-textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px #4caf5018; background: #fff; }
+.form-input:focus, .form-textarea:focus { border-color: var(--primary); background: #fff; }
 .form-textarea { resize: none; min-height: 110px; line-height: 1.65; }
 
 /* BUTTONS */
 .btn-row { display: flex; gap: 12px; justify-content: center; margin-top: 28px; flex-wrap: wrap; }
 .btn { padding: 12px 26px; border-radius: 100px; font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; border: none; transition: all 0.18s; }
-.btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 14px #4caf5030; }
+.btn-primary { background: var(--primary); color: #fff; }
 .btn-primary:hover:not(:disabled) { background: var(--primary-dark); transform: translateY(-1px); }
 .btn-primary:disabled { background: #b5d6b5; cursor: not-allowed; box-shadow: none; }
 .btn-ghost { background: transparent; color: var(--muted); border: 2px solid var(--neutral-dark); }
@@ -215,7 +215,7 @@ nav {
 }
 .card-scene {
   position: relative; z-index: 2;
-  height: 520px; overflow: hidden;
+  aspect-ratio: 420/520; overflow: hidden;
   background: transparent;
 }
 .card-pot {
@@ -255,7 +255,7 @@ nav {
   cursor: pointer; border: none; transition: all 0.18s;
   display: flex; align-items: center; justify-content: center; gap: 8px;
 }
-.btn-send { background: var(--primary); color: #fff; box-shadow: 0 4px 14px #4caf5030; }
+.btn-send { background: var(--primary); color: #fff; }
 .btn-send:hover { background: var(--primary-dark); transform: translateY(-1px); }
 .btn-save { background: var(--secondary); color: #fff; }
 .btn-save:hover { background: #142518; transform: translateY(-1px); }
@@ -265,7 +265,7 @@ nav {
 
 /* SENT */
 .sent-wrap { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 48px 20px; text-align: center; }
-.sent-icon { width: 72px; height: 72px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 32px; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 28px #4caf5040; animation: pop 0.4s cubic-bezier(0.175,0.885,0.32,1.275); }
+.sent-icon { width: 72px; height: 72px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 32px; display: flex; align-items: center; justify-content: center; animation: pop 0.4s cubic-bezier(0.175,0.885,0.32,1.275); }x #4caf5040; animation: pop 0.4s cubic-bezier(0.175,0.885,0.32,1.275); }
 @keyframes pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 .sent-title { font-family: 'Epilogue', sans-serif; font-size: 26px; font-weight: 800; color: var(--secondary); }
 .sent-sub { font-size: 14px; color: var(--muted); max-width: 300px; line-height: 1.6; }
@@ -314,6 +314,19 @@ nav {
     margin-bottom: 12px;
   }
   .palette-hint { padding: 8px 14px 2px; }
+  /* Scroll hint: fade on the right edge */
+  .palette-scroll-wrap {
+    position: relative;
+  }
+  .palette-scroll-wrap::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 40px;
+    background: linear-gradient(to right, transparent, #fff);
+    pointer-events: none;
+    border-radius: 0 0 14px 0;
+  }
   .palette-list {
     display: flex;
     flex-direction: row;
@@ -338,9 +351,9 @@ nav {
   .palette-count { font-size: 9px; }
   .palette-add { display: none; }
 
-  /* Stage — full width in normal flow */
+  /* Stage — full width, height proportional to 420/520 card ratio */
   .stage-wrap { width: 100%; align-items: center; margin-bottom: 12px; }
-  .stage { width: 100%; height: 340px; flex-shrink: 0; }
+  .stage { width: 100%; height: calc(100vw * 520 / 420); max-height: 480px; flex-shrink: 0; }
 
   /* Layers — full width below stage, 2-col grid */
   .layers-panel {
@@ -350,14 +363,16 @@ nav {
     border-radius: 14px;
   }
   .layers-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
     gap: 6px;
     padding: 8px 10px;
-    max-height: unset;
-    overflow-y: visible;
+    max-height: 200px;
+    scrollbar-width: thin;
   }
-  .layer-item { min-width: 0; }
+  .layer-item { min-width: 0; flex-shrink: 0; }
 
   /* FORM */
   .form-card { padding: 20px 14px; }
@@ -366,7 +381,7 @@ nav {
   /* PREVIEW */
   .preview-outer { flex-direction: column; align-items: center; gap: 16px; }
   .card { width: 100%; border-radius: 18px; }
-  .card-scene { height: 360px; }
+  /* card-scene inherits aspect-ratio, no fixed height needed */
   .aside { width: 100%; max-width: 100%; }
   .action-col { flex-direction: row; }
   .btn-action { flex: 1; font-size: 12px; padding: 12px 8px; }
@@ -374,6 +389,10 @@ nav {
   /* BUTTONS */
   .btn-row { gap: 8px; }
   .btn { padding: 12px 18px; font-size: 13px; }
+
+  .stage-hint { font-size: 12px; }
+  .step-title { font-size: 22px; }
+  .step-sub { font-size: 13px; }
 
   /* Larger touch handles */
   .fhandle { width: 30px; height: 30px; font-size: 15px; }
@@ -526,12 +545,18 @@ function ArrangementStage({ pot, placedFlowers, selectedId, onSelect, onChange, 
 }
 
 // ─── FlowerCard (clean, export-ready) ────────────────────────────────────────
-function FlowerCard({ pot, placedFlowers, form, bgStyle, cardRef }) {
+function FlowerCard({ pot, placedFlowers, form, bgStyle, cardRef, customBg, bgTransform }) {
   const potData = POTS.find((p) => p.id === pot);
   const bg = BG_STYLES.find((b) => b.id === bgStyle) || BG_STYLES[0];
+  const t = bgTransform || { scale: 1.2, posX: 50, posY: 50 };
   return (
     <div className="card" ref={cardRef}>
-      <div className="card-bg-img" />
+      <div className="card-bg-img" style={customBg ? {
+        backgroundImage: `url(${customBg})`,
+        backgroundSize: `${t.scale * 100}%`,
+        backgroundPosition: `${t.posX}% ${t.posY}%`,
+        opacity: 0.55
+      } : {}} />
       <div className="card-scene">
         {placedFlowers.map((item) => {
           const fd = FLOWERS.find((f) => f.id === item.flowerId);
@@ -630,8 +655,8 @@ function StepArrange({ pot, placedFlowers, setPlacedFlowers, bgStyle, onBack, on
         {/* Palette */}
         <div className="palette">
           <div className="palette-header">🌸 Flower Palette</div>
-          <div className="palette-hint">Click a flower to add it</div>
-          <div className="palette-list">
+          <div className="palette-hint">Tap to add · <span style={{opacity:0.6}}>swipe for more →</span></div>
+          <div className="palette-scroll-wrap"><div className="palette-list">
             {FLOWERS.map((f) => {
               const cnt = flowerCounts.find((c) => c.id === f.id)?.count || 0;
               return (
@@ -645,7 +670,7 @@ function StepArrange({ pot, placedFlowers, setPlacedFlowers, bgStyle, onBack, on
                 </div>);
 
             })}
-          </div>
+          </div></div>
         </div>
         {/* Stage */}
         <div className="stage-wrap" style={{ color: "rgba(255, 255, 255, 0)", opacity: "1" }}>
@@ -727,10 +752,117 @@ function StepMessage({ form, onChange, onBack, onNext }) {
 }
 
 // ─── STEP 4: Preview + Share/Save ────────────────────────────────────────────
+// ─── BG Editor Overlay ───────────────────────────────────────────────────────
+function BgEditor({ src, onConfirm, onCancel }) {
+  const [scale, setScale] = useState(1.2);
+  const [pos, setPos] = useState({ x: 50, y: 50 });
+  const dragging = useRef(false);
+  const last = useRef(null);
+
+  const gc = (e) => e.touches ? [e.touches[0].clientX, e.touches[0].clientY] : [e.clientX, e.clientY];
+
+  const onDown = (e) => {
+    e.preventDefault();
+    dragging.current = true;
+    last.current = gc(e);
+  };
+  const onMove = useCallback((e) => {
+    if (!dragging.current) return;
+    const [cx, cy] = gc(e);
+    const dx = cx - last.current[0];
+    const dy = cy - last.current[1];
+    last.current = [cx, cy];
+    // Convert pixel delta to % — based on 420×520 card proportions
+    setPos(p => ({
+      x: Math.max(0, Math.min(100, p.x - dx / 2.8)),
+      y: Math.max(0, Math.min(100, p.y - dy / 2.8))
+    }));
+  }, []);
+  const onUp = () => { dragging.current = false; };
+
+  useEffect(() => {
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
+    window.addEventListener('touchmove', onMove, { passive: false });
+    window.addEventListener('touchend', onUp);
+    return () => {
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseup', onUp);
+      window.removeEventListener('touchmove', onMove);
+      window.removeEventListener('touchend', onUp);
+    };
+  }, [onMove]);
+
+  return (
+    <div style={{
+      position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.72)', zIndex: 500,
+      display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16, padding: 20
+    }}>
+      <div style={{ color: '#fff', fontFamily: 'Epilogue', fontWeight: 800, fontSize: 18 }}>Adjust background</div>
+      <div style={{ color: 'rgba(255,255,255,0.6)', fontSize: 12, marginTop: -8 }}>Drag to reposition · use slider to zoom</div>
+
+      {/* Preview frame — same aspect ratio as card-scene (420×520) */}
+      <div
+        onMouseDown={onDown} onTouchStart={onDown}
+        style={{
+          width: 'min(280px, 90vw)',
+          aspectRatio: '420/520',
+          borderRadius: 18, overflow: 'hidden',
+          backgroundImage: `url(${src})`,
+          backgroundSize: `${scale * 100}%`,
+          backgroundPosition: `${pos.x}% ${pos.y}%`,
+          cursor: 'grab', flexShrink: 0,
+          boxShadow: '0 12px 40px rgba(0,0,0,0.5)',
+          userSelect: 'none', touchAction: 'none'
+        }}
+      />
+
+      {/* Scale slider */}
+      <div style={{ width: 280, display: 'flex', alignItems: 'center', gap: 10 }}>
+        <span style={{ color: 'rgba(255,255,255,0.6)', fontSize: 18 }}>−</span>
+        <input type="range" min="0.8" max="3" step="0.05" value={scale}
+          onChange={e => setScale(parseFloat(e.target.value))}
+          style={{ flex: 1, accentColor: 'var(--primary)' }} />
+        <span style={{ color: 'rgba(255,255,255,0.6)', fontSize: 18 }}>+</span>
+      </div>
+
+      {/* Buttons */}
+      <div style={{ display: 'flex', gap: 10, width: 280 }}>
+        <button onClick={onCancel} style={{
+          flex: 1, padding: '12px 0', borderRadius: 100, border: '2px solid rgba(255,255,255,0.3)',
+          background: 'transparent', color: '#fff', fontFamily: 'Manrope', fontWeight: 700, fontSize: 13, cursor: 'pointer'
+        }}>Cancel</button>
+        <button onClick={() => onConfirm({ scale, posX: pos.x, posY: pos.y })} style={{
+          flex: 1, padding: '12px 0', borderRadius: 100, border: 'none',
+          background: 'var(--primary)', color: '#fff', fontFamily: 'Manrope', fontWeight: 700, fontSize: 13, cursor: 'pointer'
+        }}>Apply ✓</button>
+      </div>
+    </div>
+  );
+}
+
 function StepPreview({ pot, placedFlowers, form, bgStyle, onBack, onSend }) {
   const cardRef = useRef(null);
   const [capturing, setCapturing] = useState(false);
+  const [customBg, setCustomBg] = useState(null);
+  const [pendingBg, setPendingBg] = useState(null);
+  const [bgTransform, setBgTransform] = useState({ scale: 1.2, posX: 50, posY: 50 });
+  const bgInputRef = useRef(null);
   const potData = POTS.find((p) => p.id === pot);
+
+  const handleBgUpload = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    setPendingBg(url);
+    e.target.value = '';
+  };
+
+  const handleBgConfirm = ({ scale, posX, posY }) => {
+    setCustomBg(pendingBg);
+    setBgTransform({ scale, posX, posY });
+    setPendingBg(null);
+  };
 
   const captureCanvas = async () => {
     setCapturing(true);
@@ -774,7 +906,8 @@ function StepPreview({ pot, placedFlowers, form, bgStyle, onBack, onSend }) {
       <div className="step-title">Your flower card</div>
       <div className="step-sub">Ready to share something beautiful?</div>
       <div className="preview-outer">
-        <FlowerCard pot={pot} placedFlowers={placedFlowers} form={form} bgStyle={bgStyle} cardRef={cardRef} />
+        {pendingBg && <BgEditor src={pendingBg} onConfirm={handleBgConfirm} onCancel={() => setPendingBg(null)} />}
+        <FlowerCard pot={pot} placedFlowers={placedFlowers} form={form} bgStyle={bgStyle} cardRef={cardRef} customBg={customBg} bgTransform={bgTransform} />
         <div className="aside">
           <div className="aside-card">
             <div className="aside-header">✦ Summary</div>
@@ -801,6 +934,10 @@ function StepPreview({ pot, placedFlowers, form, bgStyle, onBack, onSend }) {
             <button className="btn-action btn-save" onClick={handleSave} disabled={capturing}>
               {capturing ? '⏳ Preparing…' : '💾 Save to device'}
             </button>
+            <button className="btn-action" style={{background:'var(--primary-light)',color:'var(--primary-dark)',border:'2px solid var(--primary)',fontWeight:700}} onClick={() => bgInputRef.current.click()}>
+              🖼 {customBg ? 'Change background' : 'Upload your background'}
+            </button>
+            <input ref={bgInputRef} type="file" accept="image/*" style={{display:'none'}} onChange={handleBgUpload} />
             <button className="btn-action btn-edit" onClick={onBack}>← Edit card</button>
           </div>
         </div>
@@ -869,7 +1006,7 @@ function App() {
 
   return (
     <>
-      <nav><a className="logo" href="Landing Page.html" style={{ textDecoration: 'none', color: "rgb(255, 255, 255)" }}>Blume</a></nav>
+      <nav><span className="logo" style={{ cursor: 'pointer' }} onClick={() => { restart(); window.location.href = 'Landing Page.html'; }}>Blume</span></nav>
       {!sent && <StepsBar step={step} />}
       {!sent && step === 1 && <StepPot pot={pot} setPot={setPot} onNext={() => setStep(2)} />}
       {!sent && step === 2 && <StepArrange pot={pot} placedFlowers={placedFlowers} setPlacedFlowers={setPlacedFlowers} bgStyle={tweaks.bgStyle} onBack={() => setStep(1)} onNext={() => setStep(3)} />}
